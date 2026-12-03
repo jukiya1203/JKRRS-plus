@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  @apply bg-sakura-50 text-gray-800 antialiased;
+  font-family: 'M PLUS Rounded 1c', system-ui, sans-serif;
+  overscroll-behavior-y: none;
+}
+
+@layer components {
+  .card {
+    @apply rounded-3xl bg-white shadow-[0_4px_20px_rgba(236,72,153,0.10)] p-4;
+  }
+  .btn-primary {
+    @apply bg-gradient-to-r from-sakura-400 to-sakura-500 text-white font-bold rounded-full px-5 py-3 shadow-lg shadow-sakura-200 active:scale-95 transition-transform;
+  }
+  .btn-soft {
+    @apply bg-sakura-100 text-sakura-700 font-bold rounded-full px-4 py-2 active:scale-95 transition-transform;
+  }
+  .input {
+    @apply w-full rounded-2xl border-2 border-sakura-100 bg-white px-4 py-3 text-base outline-none focus:border-sakura-400 transition-colors;
+  }
+  .label {
+    @apply block text-xs font-bold text-sakura-700 mb-1;
+  }
+  .chip {
+    @apply rounded-full px-3 py-1.5 text-sm font-bold transition-all active:scale-95;
+  }
+}
+
+/* スクロールバーを隠す(横スクロールチップ用) */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@keyframes pop-in {
+  0% { opacity: 0; transform: translateY(8px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-pop { animation: pop-in 0.25s ease-out both; }
+
+@keyframes slide-up {
+  0% { transform: translateY(100%); }
+  100% { transform: translateY(0); }
+}
+.animate-slide-up { animation: slide-up 0.28s cubic-bezier(0.32, 0.72, 0, 1) both; }
